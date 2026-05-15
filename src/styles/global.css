@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@keyframes glitch-in {
+  0%   { opacity: 0; clip-path: inset(45% 0 45% 0); transform: translateX(-8px) skewX(-10deg); filter: hue-rotate(270deg) saturate(6) brightness(2); }
+  8%   { opacity: 1; clip-path: inset(10% 0 58% 0); transform: translateX(10px) skewX(5deg); }
+  16%  { clip-path: inset(62% 0 12% 0); transform: translateX(-5px) skewX(-4deg); }
+  24%  { clip-path: inset(0% 0 0% 0); transform: translateX(8px) skewX(7deg); filter: hue-rotate(180deg) saturate(3); }
+  33%  { clip-path: inset(28% 0 38% 0); transform: translateX(-10px) skewX(-6deg); }
+  42%  { clip-path: inset(0% 0 0% 0); transform: translateX(0) skewX(0); filter: none; }
+  51%  { clip-path: inset(6% 0 4% 0); transform: translateX(4px); }
+  60%  { clip-path: inset(0% 0 0% 0); transform: translateX(0); }
+  73%  { clip-path: inset(2% 0 1% 0); transform: translateX(-2px); }
+  85%  { clip-path: inset(0% 0 0% 0); transform: translateX(0); }
+  100% { opacity: 1; clip-path: inset(0% 0 0% 0); transform: none; filter: none; }
+}
+
+@keyframes scanlines-out {
+  0%, 35% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+
+.glitch-entry {
+  animation: glitch-in 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  animation: scanlines-out 1.8s ease-out forwards;
+}
+
+@theme {
+  --font-sixtyfour: "Sixtyfour", sans-serif;
+  --font-azeret: 'Azeret Mono', monospace;
+
+  --color-fuchsia-vivid: #f000ff;
+  --color-lime-vivid: #aaff00;
+}
